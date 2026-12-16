@@ -5,7 +5,6 @@ export type Provider =
   | "Google"
   | "Mistral"
   | "DeepSeek"
-  | "Groq"
   | "Together";
 
 export type TaskType =
@@ -70,6 +69,5 @@ export const PROVIDERS: Provider[] = [
   "Google",
   "Mistral",
   "DeepSeek",
-  "Groq",
   "Together",
 ];
