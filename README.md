@@ -1,36 +1,168 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TokenWise – AI Workload Cost Optimizer
+
+**Optimize LLM costs across multiple AI providers without compromising workload requirements.**
+
+TokenWise is a web-based LLM cost optimization application that helps teams understand their AI workload expenses, compare model configurations, and identify potential cost-saving opportunities.
+
+## Live Demo
+
+- **Application:** https://llm-cost-optimizer-woad.vercel.app/
+- **GitHub Repository:** https://github.com/Bhargavi-kolhe/Llm-cost-optimizer
+
+## Key Features
+
+### 1. Multi-Workload Management
+- Add and manage multiple AI workloads.
+- Configure provider, model, request volume, and input/output tokens.
+- Specify workload types and quality requirements.
+- Configure repeated-prefix and batch-processing eligibility.
+
+### 2. AI-Powered Workload Intake
+- Describe an AI workload using natural language.
+- Gemini API processes the description and extracts structured workload information.
+- Review the generated assumptions and workload configuration.
+
+### 3. LLM Cost Optimization
+- Estimate current and optimized monthly costs.
+- Explore alternative model configurations.
+- Evaluate potential savings through model selection, caching, batching, and routing strategies.
+- Compare optimization recommendations across workloads.
+
+### 4. Results and Reporting
+- View estimated monthly and annual savings.
+- Compare original and optimized workload costs.
+- Generate shareable optimization reports.
+- Access reports through unique public URLs.
+
+### 5. Lead Capture
+- Collect name, email, and company information.
+- Store lead information in Supabase.
+- Send notification emails through Resend.
+
+## Supported AI Providers
+
+- OpenAI
+- Anthropic
+- Google Gemini
+- Mistral
+- DeepSeek
+- Together AI
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | Next.js, React, TypeScript |
+| Styling | Tailwind CSS |
+| Backend | Next.js API Routes |
+| AI Integration | Google Gemini API |
+| Database | Supabase |
+| Email | Resend |
+| Deployment | Vercel |
+| Testing | Vitest |
+| Code Quality | ESLint, TypeScript |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 24 or compatible supported version
+- npm
+- API credentials for the services you intend to use
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Bhargavi-kolhe/Llm-cost-optimizer.git
+cd Llm-cost-optimizer
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+SUPABASE_SECRET_KEY=your_supabase_secret_key
+RESEND_API_KEY=your_resend_api_key
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+
+Use your own credentials. Never commit `.env.local` or expose secret keys in client-side code.
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Create production build |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run TypeScript checks |
+| `npm test` | Run automated tests |
 
-## Learn More
+## Screenshots
 
-To learn more about Next.js, take a look at the following resources:
+Add screenshots of the following application sections to a `docs/screenshots/` directory:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Dashboard and workload configuration
+2. AI-powered workload intake
+3. Optimization results and savings
+4. Lead capture form
+5. Shareable optimization report
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```text
+src/
+├── app/
+│   ├── api/
+│   │   ├── intake/
+│   │   ├── leads/
+│   │   └── reports/
+│   ├── report/
+│   │   └── [slug]/
+│   ├── lead-capture.tsx
+│   └── page.tsx
+└── lib/
+    ├── supabase-server.ts
+    └── workload-optimizer.ts
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Important Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Cost and savings figures are estimates based on workload inputs and configured pricing assumptions.
+- Actual costs depend on provider pricing, usage patterns, model availability, and negotiated rates.
+- Optimization recommendations are decision-support estimates and should be validated before production adoption.
+- API credentials and sensitive configuration must remain server-side.
+
+## Deployment
+
+TokenWise is deployed on Vercel.
+
+**Production URL:** https://llm-cost-optimizer-woad.vercel.app/
+
+## Author
+
+**Bhargavi Kolhe**
+
+GitHub: https://github.com/Bhargavi-kolhe
+
+---
+
+Built as part of the Credex Web Development Intern take-home assignment.
