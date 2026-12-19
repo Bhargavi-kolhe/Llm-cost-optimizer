@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
+
 import { supabase } from "@/lib/supabase-server";
 import type { Metadata } from "next";
 
+export const instant = false;
 interface ReportPageProps {
   params: Promise<{
     slug: string;
