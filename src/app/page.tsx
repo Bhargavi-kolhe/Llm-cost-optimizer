@@ -458,12 +458,16 @@ const handleAiIntake = async () => {
 
                 <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                   <div>
-                    <label className={labelClass}>
-                      Workload name
-                    </label>
-                    <input
-                      className={inputClass}
-                      value={workload.name}
+                    <label
+  htmlFor={`workload-name-${workload.id}`}
+  className={labelClass}
+>
+  Workload name
+</label>
+<input
+  id={`workload-name-${workload.id}`}
+  className={inputClass}
+  value={workload.name}
                       onChange={(e) =>
                         updateWorkload(workload.id, {
                           name: e.target.value,
@@ -474,11 +478,15 @@ const handleAiIntake = async () => {
                   </div>
 
                   <div>
-                    <label className={labelClass}>
-                      Current provider
-                    </label>
-                    <select
-                      className={inputClass}
+                   <label
+  htmlFor={`provider-${workload.id}`}
+  className={labelClass}
+>
+  Current provider
+</label>
+<select
+  id={`provider-${workload.id}`}
+  className={inputClass}
                       value={workload.provider}
                       onChange={(e) =>
                         updateWorkload(workload.id, {
@@ -496,11 +504,16 @@ const handleAiIntake = async () => {
                   </div>
 
                   <div>
-                    <label className={labelClass}>
-                      Current model
-                    </label>
-                    <select
-                      className={inputClass}
+                    <label
+  htmlFor={`model-${workload.id}`}
+  className={labelClass}
+>
+  Current model
+</label>
+
+<select
+  id={`model-${workload.id}`}
+  className={inputClass}
                       value={workload.model}
                       onChange={(e) =>
                         updateWorkload(workload.id, {
@@ -524,13 +537,16 @@ const handleAiIntake = async () => {
                   </div>
 
                   <div>
-                    <label className={labelClass}>
-                      Requests per month
-                    </label>
-                    <input
-                      type="number"
-                      min="0"
-                      className={inputClass}
+                    <label
+  htmlFor={`requests-${workload.id}`}
+  className={labelClass}
+>
+  Requests per month
+</label>
+
+<input
+  id={`requests-${workload.id}`}
+  className={inputClass}
                       value={workload.requestsPerMonth}
                       onChange={(e) =>
                         updateWorkload(workload.id, {
@@ -541,13 +557,16 @@ const handleAiIntake = async () => {
                   </div>
 
                   <div>
-                    <label className={labelClass}>
-                      Average input tokens per request
-                    </label>
-                    <input
-                      type="number"
-                      min="0"
-                      className={inputClass}
+                    <label
+  htmlFor={`input-tokens-${workload.id}`}
+  className={labelClass}
+>
+  Average input tokens per request
+</label>
+
+<input
+  id={`input-tokens-${workload.id}`}
+  className={inputClass}
                       value={workload.inputTokens}
                       onChange={(e) =>
                         updateWorkload(workload.id, {
@@ -558,13 +577,16 @@ const handleAiIntake = async () => {
                   </div>
 
                   <div>
-                    <label className={labelClass}>
-                      Average output tokens per request
-                    </label>
-                    <input
-                      type="number"
-                      min="0"
-                      className={inputClass}
+                    <label
+  htmlFor={`output-tokens-${workload.id}`}
+  className={labelClass}
+>
+  Average output tokens per request
+</label>
+
+<input
+  id={`output-tokens-${workload.id}`}
+  className={inputClass}
                       value={workload.outputTokens}
                       onChange={(e) =>
                         updateWorkload(workload.id, {
