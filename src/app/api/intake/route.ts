@@ -1,4 +1,7 @@
-
+import {
+  checkRateLimit,
+  reserveLlmBudget,
+} from "../../../lib/api-security";
 import { NextResponse } from "next/server";
 
 const GEMINI_MODEL = "gemini-3.8-flash";
@@ -20,6 +23,14 @@ const QUALITY_REQUIREMENTS = [
 
 export async function POST(request: Request) {
   try {
+    const allowed = await checkRateLimit(request, "intake", 10, 60);
+
+if (!allowed) {
+  return NextResponse.json(
+    { error: "Too many requests. Please try again in a minute." },
+    { status: 429 }
+  );
+}
     const apiKey = process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
@@ -51,6 +62,16 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+    const budgetAvailable = await reserveLlmBudget();
+
+if (!budgetAvailable) {
+  return NextResponse.json(
+    {
+      error: "The daily AI processing budget has been reached. Please try again tomorrow.",
+    },
+    { status: 429 }
+  );
+}
 
     const prompt = `
 You are a workload intake assistant for TokenWise, an LLM cost optimizer.

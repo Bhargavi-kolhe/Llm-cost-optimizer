@@ -1,5 +1,15 @@
 
 import { afterEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("../../../lib/supabase-server", () => ({
+  supabase: {
+    rpc: vi.fn().mockResolvedValue({
+      data: true,
+      error: null,
+    }),
+  },
+}));
+
 import { POST } from "./route";
 
 const validWorkload = {
@@ -54,8 +64,13 @@ describe("LLM intake output validation", () => {
       }),
     });
 
-    const response = await POST(request);
-    const data = await response.json();
+   const response = await POST(request);
+const data = await response.json();
+
+console.log("API ERROR:", data);
+
+expect(response.status, JSON.stringify(data)).toBe(200);
+expect(data.workload).toEqual(validWorkload);
 
     expect(response.status).toBe(200);
     expect(data.workload).toEqual(validWorkload);

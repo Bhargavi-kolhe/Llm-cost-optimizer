@@ -1,9 +1,17 @@
-
+import { checkRateLimit } from "@/lib/api-security";
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase-server";
 
 export async function POST(request: Request) {
   try {
+    const allowed = await checkRateLimit(request, "lead", 5, 600);
+
+if (!allowed) {
+  return NextResponse.json(
+    { error: "Too many submissions. Please try again later." },
+    { status: 429 }
+  );
+}
     const body = await request.json();
 
     const name = String(body.name ?? "").trim();
