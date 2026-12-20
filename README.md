@@ -4,8 +4,12 @@
 
 TokenWise is a web-based LLM cost optimization application that helps teams understand their AI workload expenses, compare model configurations, and identify potential cost-saving opportunities.
 
-## Live Demo
 
+## Demo Video
+
+[Watch the TokenWise demo](https://www.loom.com/share/322e214d711e4163bb8274da61c07f9f)
+
+## Live Demo
 - **Application:** https://llm-cost-optimizer-woad.vercel.app/
 - **GitHub Repository:** https://github.com/Bhargavi-kolhe/Llm-cost-optimizer
 
@@ -129,6 +133,17 @@ Open http://localhost:3000 in your browser.
 
 ### Shareable Report
 ![Shareable Report](public/screenshots/shareable-report.jpeg)
+## Decisions
+
+1. **Next.js instead of a separate frontend and backend:** I chose Next.js to keep the application, API routes, and deployment in one project, reducing setup and integration overhead.
+
+2. **Deterministic cost calculations instead of LLM-generated estimates:** Gemini is used only to structure natural-language workload input. All cost calculations and optimization decisions are handled by TypeScript logic for consistency and testability.
+
+3. **Supabase for persistence:** I chose Supabase to store leads and shareable reports without managing a separate database server.
+
+4. **Public shareable reports without user accounts:** Reports can be opened through unique URLs, reducing friction for users who want to share their results. Personal lead information is kept separate from public report data.
+
+5. **Vitest and GitHub Actions for quality checks:** I added automated tests and CI checks for linting, type checking, and test execution so changes can be checked before deployment.
 
 ## Project Structure
 
@@ -160,6 +175,18 @@ src/
 TokenWise is deployed on Vercel.
 
 **Production URL:** https://llm-cost-optimizer-woad.vercel.app/
+
+### Deploy your own instance
+
+1. Push the project to a GitHub repository.
+2. Import the repository into Vercel.
+3. Configure the environment variables listed in the Getting Started section in Vercel Project Settings.
+4. Ensure the Supabase database tables and required database functions are configured.
+5. Deploy the project using the Next.js framework preset.
+6. Update `NEXT_PUBLIC_SITE_URL` to your production URL.
+7. Redeploy after configuring environment variables.
+
+Vercel automatically creates a new production deployment when changes are pushed to the connected main branch.
 
 ## Author
 
