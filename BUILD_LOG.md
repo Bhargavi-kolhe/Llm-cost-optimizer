@@ -19,6 +19,29 @@
 
 ### Current Status
 All local checks pass and GitHub Actions CI is green.
+
+## 17 December 2026 – No Project Work
+
+### Work Completed
+- No project work was carried out on this day.
+
+### Hours
+- 0 hours.
+
+### Reason
+- Took a day off from the assignment.
+
+## 18 December 2026 – No Project Work
+
+### Work Completed
+- No project work was carried out on this day.
+
+### Hours
+- 0 hours.
+
+### Reason
+- Took a day off from the assignment.
+
 ## December 19, 2026
 
 ### Work completed
