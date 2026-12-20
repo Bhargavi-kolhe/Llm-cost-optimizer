@@ -92,3 +92,23 @@ Further testing could include:
 **Overall Testing Status: PASS**
 
 The current automated test suite passed all seven tests, and the main production workflows were manually verified.
+
+## Additional LLM Intake API Tests
+
+Added `src/app/api/intake/route.test.ts` to test the Gemini intake API's output validation using mocked API responses.
+
+The tests verify:
+
+1. Valid structured workload output is accepted.
+2. Percentage values above 100 are rejected.
+3. Unsupported task types are rejected.
+
+The Gemini API is mocked, so these tests do not make external API calls or consume API credits.
+
+**Latest test result:** 10 tests passed across 2 test files.
+
+Run all tests using:
+
+```bash
+npm test
+```
