@@ -118,13 +118,17 @@ Open http://localhost:3000 in your browser.
 
 ## Screenshots
 
-Add screenshots of the following application sections to a `docs/screenshots/` directory:
+### Homepage
+![TokenWise Homepage](public/screenshots/homepage.jpeg)
 
-1. Dashboard and workload configuration
-2. AI-powered workload intake
-3. Optimization results and savings
-4. Lead capture form
-5. Shareable optimization report
+### Workload Configuration
+![Workload Input](public/screenshots/workload-input.jpeg)
+
+### Optimization Results
+![Optimization Results](public/screenshots/optimization-results.jpeg)
+
+### Shareable Report
+![Shareable Report](public/screenshots/shareable-report.jpeg)
 
 ## Project Structure
 
